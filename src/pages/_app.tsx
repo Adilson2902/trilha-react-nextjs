@@ -1,3 +1,4 @@
+import '../leitura-artigo.js'
 import { AppProps } from 'next/app';
 import Header from '../components/Header';
 import { PrismicProvider } from '@prismicio/react'
