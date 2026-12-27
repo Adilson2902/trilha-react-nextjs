@@ -48,3 +48,5 @@ a {
     list-style: none;
     text-decoration: none;
 }
+
+:focus-visible { outline: 3px solid var(--cyan-500); outline-offset: 4px; }

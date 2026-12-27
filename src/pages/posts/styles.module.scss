@@ -47,3 +47,14 @@
    
 
 }
+
+.posts {
+  margin: 3rem auto;
+  overflow-wrap: anywhere;
+  h1 { font-size: 2.6rem; margin-bottom: 1.5rem; }
+  label { display: block; margin-bottom: .5rem; color: var(--gray-50); }
+  input { width: 100%; border: 1px solid #72727d; padding: .9rem 1rem; background: var(--gray-800); color: white; border-radius: .5rem; font-size: 16px; }
+  > p { margin: .75rem 0 2rem; color: var(--gray-300); }
+  a:focus-visible strong { color: var(--yellow-500); }
+}
+@media(max-width: 600px) { .container { padding: 0 1.25rem; } }

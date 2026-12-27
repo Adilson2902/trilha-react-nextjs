@@ -67,3 +67,12 @@
 
    
 }
+
+.post { overflow-wrap: anywhere; }
+.post img { max-width: 100%; height: auto; }
+.post pre { overflow: auto; }
+@media(max-width: 600px) {
+  .post { margin: 2rem auto; }
+  .post h1 { font-size: 2.25rem; }
+  .continueReading { margin: 2rem 0; border-radius: 1rem; }
+}

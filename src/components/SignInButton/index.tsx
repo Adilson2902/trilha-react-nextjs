@@ -9,14 +9,14 @@ const SignInButton: React.FC = () => {
   const { data: session } = useSession();
 
   return session ? 
-        (<button type='button' className={styles.signInButton} onClick={() => { signOut()}}>
+        (<button type='button' className={styles.signInButton} aria-label="Sair da conta" onClick={() => { signOut()}}>
             <FaGithub color='#04d361'/>
             {session.user.name} 
             <FiX color='#737380' className={styles.closeIcon} />
         </button>) :  
         (<button type='button' className={styles.signInButton} onClick={() => signIn('github')}>
             <FaGithub color='#eba417'/>
-            Sign in with Github
+            Entrar com GitHub
         </button>)  ;
 }
 

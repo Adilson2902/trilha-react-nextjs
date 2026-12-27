@@ -42,7 +42,7 @@ const SubscribeButton: React.FC<SubscribeButtonProps> = ({ priceId }) => {
 
   return (
   <button type='button' className={styles.subscribeButton}  onClick={handleSubscribe}>
-    Subscribe now
+    {session?.activeSubscription ? 'Ver artigos' : 'Assinar agora'}
   </button>);
 }
 

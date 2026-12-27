@@ -7,13 +7,13 @@ const Header: React.FC = () => {
 
   return <header className={styles.headerContainer}>
          <div className={styles.headerContent}>
-             <img src='/images/logo.svg' alt='logo' />
-             <nav>
+             <img src='/images/logo.svg' alt='ig.news' />
+             <nav aria-label="Principal">
                  <ActiveLink activeClassName={styles.active} href="/">
-                    <a>Home</a>
+                    <a>Início</a>
                  </ActiveLink>
                  <ActiveLink activeClassName={styles.active} href='/posts'>
-                    <a>Posts</a>
+                    <a>Artigos</a>
                  </ActiveLink>
              </nav>
 

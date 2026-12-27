@@ -7,7 +7,7 @@ import { stripe } from '../services/stripe';
 interface HomeProps {
    product : {
     priceId: string;
-    amount: number
+    amount: string
    }
 }
 
@@ -16,21 +16,21 @@ export default function Home({ product } : HomeProps) {
   return (
     <>
       <Head>
-        <title>Home | ig.news</title>
+        <title>Início | ig.news</title>
       </Head>
       <main className={styles.contentContainer}>
         <section className={styles.hero}>
-          <span>👏 Hey, welcome</span>
-          <h1>News about the <span>React</span> world.</h1>
+          <span>ig.news · Publicações</span>
+          <h1>O universo <span>React</span> em artigos.</h1>
           <p>
-            Get acess to all the publications <br/>
-            <span>for {product.amount} month</span>
+            Acesse todas as publicações <br/>
+            <span>por {product.amount} ao mês</span>
           </p>
 
           <SubscribeButton  priceId={product.priceId}/>
         </section>
 
-        <img src='/images/avatar.svg' alt='Girl codings' />
+        <img src='/images/avatar.svg' alt='' />
       </main>
     </>
   )

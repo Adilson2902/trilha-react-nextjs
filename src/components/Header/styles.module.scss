@@ -55,3 +55,12 @@
         margin-left: auto;
     }
 }
+
+@media (max-width: 740px) {
+  .headerContainer, .headerContent { height: auto; }
+  .headerContent { padding: 1rem 1.25rem 0; flex-wrap: wrap; gap: 10px; }
+  .headerContent > img { max-width: 100%; }
+  .headerContent nav { width: 100%; order: 3; height: auto; margin: 0; }
+  .headerContent nav a { line-height: 3.3rem; }
+  .headerContent button { margin-left: 0; max-width: 100%; overflow-wrap: anywhere; }
+}

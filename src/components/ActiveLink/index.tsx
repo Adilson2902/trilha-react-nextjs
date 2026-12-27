@@ -10,12 +10,15 @@ interface ActiveLinkProps extends LinkProps {
 const ActiveLink: React.FC<ActiveLinkProps> = ({ children, activeClassName, ...rest }) => {
  const { asPath } = useRouter();
 
- const className = asPath === rest.href ? activeClassName : "";
+ const path = asPath.split(/[?#]/)[0];
+ const active = path === rest.href || (rest.href === '/posts' && path.startsWith('/posts/'));
+ const className = active ? activeClassName : '';
 
   return  (
       <Link {...rest}>
           { cloneElement(children, {
-              className
+              className,
+              'aria-current': active ? 'page' : undefined,
           }) }
       </Link>
   );

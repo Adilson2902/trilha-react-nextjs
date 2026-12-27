@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import Head  from 'next/head';
 import { client } from '../../services/prismic';
 import { RichText } from 'prismic-dom';
@@ -16,34 +17,35 @@ interface IPropsPage {
 }
 
 export default function Posts({ page }: IPropsPage) {
+  const [query, setQuery] = useState('');
+  const normalize = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const search = normalize(query.trim());
+  const results = page.filter(post => normalize(post.title + ' ' + post.content).includes(search));
 
-
-    return (
-        <>
-        <Head><title>Posts | Ignews</title></Head>
-
-        <main className={styles.container}>
-            <div className={styles.posts}>
-            {
-                page.map((i)=> {
-                    return (
-                        <Link href={`/posts/${i.slug}`} key={i.slug}>
-                        <a>
-                        <time>{i.date}</time>
-                        <strong>{i.title}</strong>
-                        <p>{i.content}</p>
-                        </a>
-                        </Link>
-                    )    
-                })
-            }
-
-            </div>
-        </main>
-        </>
-    );
+  return (
+    <>
+      <Head><title>Artigos | ig.news</title></Head>
+      <main className={styles.container}>
+        <section className={styles.posts}>
+          <h1>Artigos</h1>
+          <label htmlFor="query">Buscar pelo título ou resumo</label>
+          <input type="search" id="query" value={query} onChange={e => setQuery(e.target.value)} />
+          <p role="status">{results.length === 0 ? 'Nenhum resultado. Tente outro termo.'
+            : results.length === 1 ? '1 artigo' : `${results.length} artigos`}</p>
+          {results.map(post => (
+            <Link href={`/posts/${post.slug}`} key={post.slug}>
+              <a>
+                <time>{post.date}</time>
+                <strong>{post.title}</strong>
+                <p>{post.content}</p>
+              </a>
+            </Link>
+          ))}
+        </section>
+      </main>
+    </>
+  );
 }
-
 
 export async function getStaticProps() {
   
